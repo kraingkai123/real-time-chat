@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Badge</title>
+  <style>
+    .notification-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ff4757;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 12px;
+    }
+    
+    .test-container {
+      padding: 50px;
+    }
+    
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>Test Notification Badge</h1>
+    <h3>
+      Room Name 
+      <span class="notification-badge">5</span>
+    </h3>
+    <p>If you see a red badge with number 5, the CSS is working correctly.</p>
+  </div>
+</body>
+</html>

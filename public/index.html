@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-time Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="chat-header">
+      <h1>💬 Real-time Chat</h1>
+      <div class="header-actions">
+        <button id="back-to-rooms" style="display: none;">← ห้องแชท</button>
+        <div class="user-info">
+          <span id="username-display"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Username Modal -->
+    <div id="username-modal" class="modal">
+      <div class="modal-content">
+        <h2>ยินดีต้อนรับ!</h2>
+        <p>กรุณาใส่ชื่อของคุณ</p>
+        <input type="text" id="username-input" placeholder="ชื่อของคุณ" maxlength="20">
+        <button id="username-submit">ถัดไป</button>
+      </div>
+    </div>
+
+    <!-- Room List -->
+    <div id="room-list" class="room-list" style="display: none;">
+      <div class="room-list-header">
+        <h2>🏠 ห้องแชทของฉัน</h2>
+        <div style="display: flex; gap: 10px;">
+          <button id="search-room-btn" class="btn-secondary">🔍 ค้นหาห้อง</button>
+          <button id="create-room-btn" class="btn-primary">+ สร้างห้องใหม่</button>
+        </div>
+      </div>
+      <div id="rooms-container" class="rooms-container">
+        <!-- รายการห้องจะแสดงที่นี่ -->
+      </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div id="create-room-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h2>สร้างห้องแชทใหม่</h2>
+        <p>ใส่ชื่อห้องที่คุณต้องการสร้าง</p>
+        <input type="text" id="room-name-input" placeholder="ชื่อห้อง" maxlength="30">
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+          <button id="room-cancel" class="btn-secondary">ยกเลิก</button>
+          <button id="room-submit" class="btn-primary">สร้างห้อง</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Room Modal -->
+    <div id="search-room-modal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 600px; width: 90%;">
+        <h2>🔍 ค้นหาและเข้าร่วมห้อง</h2>
+        <p>ค้นหาห้องแชทของผู้ใช้อื่น</p>
+        <input type="text" id="search-input" placeholder="ค้นหาชื่อห้องหรือผู้สร้าง...">
+        <div id="search-results" class="search-results">
+          <!-- ผลการค้นหาจะแสดงที่นี่ -->
+        </div>
+        <div style="margin-top: 15px;">
+          <button id="search-cancel" class="btn-secondary" style="width: 100%;">ปิด</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chat-area" class="chat-area" style="display: none;">
+      <!-- Chat Messages Area -->
+      <div class="chat-messages" id="chat-messages">
+        <!-- ข้อความจะแสดงที่นี่ -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="typing-indicator">
+        <span></span>
+      </div>
+
+      <!-- Message Input Area -->
+      <div class="chat-input">
+        <input 
+          type="text" 
+          id="message-input" 
+          placeholder="พิมพ์ข้อความ..." 
+          autocomplete="off"
+          disabled
+        >
+        <button id="send-button" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
